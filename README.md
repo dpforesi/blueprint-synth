@@ -136,6 +136,21 @@ The `docs/notebooks/` directory contains a step-by-step notebook series covering
 
 Note that the notebooks are still a work in progress, but should be completed soon. Thank you for your patience.
 
+## Gotchas — read this before debugging
+
+Blueprint's sharpest edges don't raise. They return a DataFrame that looks fine and isn't: a class
+that matches zero rows, an influence that appears to do nothing, a column that comes back as
+zeros. **[Gotchas](https://github.com/dpforesi/blueprint-synth/blob/main/blueprint/skill/references/gotchas.md)**
+documents each of these with a reproduction and a fix.
+
+The two that catch almost everyone:
+
+- **Classes cannot see influence results.** Class masks are resolved against the raw generated
+  frame, before any influence runs. Conditioning a class on a `derived=True` column matches
+  nothing and reports no error — condition on an upstream column instead.
+- **Boolean sources auto-mask.** `Influence("has_pool").on("price", effect="+10%")` applies only
+  to rows where `has_pool` is `True`. Usually what you want; never announced.
+
 ## Preset library
 
 ```python
@@ -148,6 +163,17 @@ bp.add_class(HighValueClass("rich", feature="income", top_pct=0.2))
 bp.add_influence(CorrelatedWith("income", "spend", correlation=0.75))
 bp.add_influence(Caps("experience", "salary", threshold=10, decay=0.05))
 ```
+
+## Project status
+
+Blueprint is young and pre-1.0. The API is usable and covered by tests, but expect rough edges —
+known ones are filed as [issues](https://github.com/dpforesi/blueprint-synth/issues), and the
+[`silent-data`](https://github.com/dpforesi/blueprint-synth/labels/silent-data) label collects
+the cases where a mistake produces wrong data instead of an error. Where the library is headed is
+in [ROADMAP.md](https://github.com/dpforesi/blueprint-synth/blob/main/ROADMAP.md).
+
+Bug reports are genuinely useful right now, especially the silent kind. See
+[CONTRIBUTING.md](https://github.com/dpforesi/blueprint-synth/blob/main/CONTRIBUTING.md).
 
 ## License
 
