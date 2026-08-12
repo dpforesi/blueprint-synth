@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a capability or an API change.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Larger planned capabilities are already tracked in
+        [ROADMAP.md](https://github.com/dpforesi/blueprint-synth/blob/main/ROADMAP.md) —
+        worth a look first, so we can add to an existing thread rather than start a parallel one.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to generate?
+      description: >
+        Describe the dataset or the relationship you cannot express today. Concrete beats
+        abstract — "orders need to reference a customer that exists" is easier to act on
+        than "support relational data".
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What do you do instead today?
+      description: Post-processing in pandas, a different library, or nothing at all.
+
+  - type: textarea
+    id: api
+    attributes:
+      label: Proposed API (optional)
+      description: If you have a shape in mind, sketch it.
+      render: python

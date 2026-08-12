@@ -1,0 +1,62 @@
+name: Bug report
+description: Something produced an error, or produced the wrong data.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, please skim [Gotchas](https://github.com/dpforesi/blueprint-synth/blob/main/blueprint/skill/references/gotchas.md).
+        It covers the behaviours that most often look like bugs — classes that match zero rows,
+        influences that appear to do nothing, and columns that come back as zeros.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you get, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: >
+        A self-contained blueprint we can run. Please include the `seed` and enough
+        rows to show the problem.
+      render: python
+      placeholder: |
+        from blueprint import Blueprint, Feature, Influence
+
+        df = (
+            Blueprint(n=200, seed=1)
+            .add_feature(Feature("sqft", dtype=int, base=1800, std=400))
+            .emit()
+        )
+        print(df.head())
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: blueprint-synth version
+      description: "`pip show blueprint-synth`, or the commit if you installed from source."
+      placeholder: "0.1.1"
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: Python / numpy / pandas versions
+      placeholder: "Python 3.12.4, numpy 2.1.0, pandas 2.2.2"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: silent
+    attributes:
+      label: Severity
+      options:
+        - label: This produced wrong data rather than an error (no exception was raised).

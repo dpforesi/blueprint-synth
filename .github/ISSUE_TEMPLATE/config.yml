@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Gotchas — behaviour that looks like a bug
+    url: https://github.com/dpforesi/blueprint-synth/blob/main/blueprint/skill/references/gotchas.md
+    about: Classes matching zero rows, influences doing nothing, columns coming back as zeros.
+  - name: Notebook guide
+    url: https://github.com/dpforesi/blueprint-synth/tree/main/docs/notebooks
+    about: Step-by-step coverage of features, classes, influences, and the dependency DAG.
+  - name: Roadmap
+    url: https://github.com/dpforesi/blueprint-synth/blob/main/ROADMAP.md
+    about: Planned capabilities, so feature requests can join an existing thread.
