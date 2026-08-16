@@ -5,11 +5,24 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "blueprint-synth"
 version = "0.1.1"
-description = "Synthetic dataset generation library"
+description = "A causal synthetic dataset generation library competing with SDV and Faker"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas"]
+
+keywords = ["synthetic-data", "test-data", "fixtures", "pandas", "causal", "data-generation"]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
 
 [project.urls]
 Homepage = "https://github.com/dpforesi/blueprint-synth"
