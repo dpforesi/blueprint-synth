@@ -210,8 +210,15 @@ class Feature:
         values = values.copy()
         n = len(values)
 
-        if isinstance(magnitude, str) and (magnitude.startswith("+") or magnitude.startswith("-")):
-            is_delta, mag_val = True, float(magnitude)
+        if isinstance(magnitude, str):
+            s = magnitude.strip()
+            if s.endswith("%"):
+                pct = float(s[:-1]) / 100
+                is_delta, mag_val = True, self.base * pct
+            elif s.startswith("+") or s.startswith("-"):
+                is_delta, mag_val = True, float(s)
+            else:
+                is_delta, mag_val = False, float(s)
         else:
             is_delta, mag_val = False, float(magnitude)
 

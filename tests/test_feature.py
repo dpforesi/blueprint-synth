@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 from blueprint import Feature
 
@@ -123,3 +124,38 @@ class TestFeatureModifiers:
             f = Feature("x", dtype=float, base=0, std=1).spike(at=50, magnitude=2.0, shape=shape)
             modifier = f.modifiers[-1]
             assert modifier["shape"] == shape
+
+    @pytest.mark.parametrize(
+        ("magnitude", "expected"),
+        [
+            ("+5%", 105.0),
+            ("-10%", 90.0),
+            ("5%", 105.0),
+            (" +2.5% ", 102.5),
+            ("+50", 150.0),
+            (2.0, 200.0),
+        ],
+    )
+    def test_spike_percentage_and_delta_magnitudes(self, magnitude, expected):
+        rng = np.random.default_rng(42)
+        f = Feature("x", dtype=float, base=100.0, std=0.0).spike(at=2, magnitude=magnitude)
+        raw = f.generate(5, rng)
+        result = f.apply_modifiers(raw, 5, rng)
+
+        assert result[0] == pytest.approx(100.0)
+        assert result[2] == pytest.approx(expected)
+        assert result[4] == pytest.approx(100.0)
+
+    def test_spike_percentage_triangle_shape(self):
+        rng = np.random.default_rng(42)
+        f = Feature("x", dtype=float, base=200.0, std=0.0).spike(
+            at=1, magnitude="+10%", duration=3, shape="triangle"
+        )
+        raw = f.generate(6, rng)
+        result = f.apply_modifiers(raw, 6, rng)
+
+        assert result[0] == pytest.approx(200.0)
+        assert result[1] == pytest.approx(210.0)
+        assert result[2] == pytest.approx(220.0)
+        assert result[3] == pytest.approx(210.0)
+        assert result[4] == pytest.approx(200.0)
