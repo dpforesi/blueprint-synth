@@ -63,6 +63,8 @@ That copies the skill to `~/.claude/skills/blueprint-synth/`. Use `--dest` for a
 
 ### Features
 
+Each feature name must be unique within a blueprint. If a name repeats within a call or matches a previously added feature, `add_feature()` raises `ValueError` and leaves the blueprint unchanged.
+
 ```python
 Feature("age",       dtype=int,        base=35,   std=10,  clip=(18, 80))
 Feature("active",    dtype=bool,        p=0.7)

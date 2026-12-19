@@ -20,9 +20,13 @@ class Blueprint:
         self._feature_map: dict = {}
 
     def add_feature(self, *features) -> "Blueprint":
+        pending = {}
         for f in features:
-            self.features.append(f)
-            self._feature_map[f.name] = f
+            if f.name in self._feature_map or f.name in pending:
+                raise ValueError(f"Duplicate feature name {f.name!r}")
+            pending[f.name] = f
+        self.features.extend(features)
+        self._feature_map.update(pending)
         return self
 
     def add_class(self, *classes) -> "Blueprint":

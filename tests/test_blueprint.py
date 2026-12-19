@@ -59,6 +59,22 @@ class TestBlueprintRegistration:
         bp.add_feature(f1, f2)
         assert len(bp.features) == 2
 
+    def test_duplicate_in_batch_rejects_whole_batch(self):
+        bp = Blueprint(n=5, seed=1)
+        with pytest.raises(ValueError, match="Duplicate feature name 'x'"):
+            bp.add_feature(Feature("x", dtype=int, base=1), Feature("x", dtype=int, base=999))
+        assert bp.features == []
+        bp.add_feature(Feature("x", dtype=int, base=2))
+        assert bp.emit()["x"].tolist() == [2] * 5
+
+    def test_duplicate_across_calls_preserves_existing_features(self):
+        original = Feature("x", dtype=int, base=1)
+        bp = Blueprint(n=5, seed=1).add_feature(original)
+        with pytest.raises(ValueError, match="Duplicate feature name 'x'"):
+            bp.add_feature(Feature("y", dtype=float), Feature("x", dtype=int, base=999))
+        assert bp.features == [original]
+        assert bp.emit().to_dict("list") == {"x": [1] * 5}
+
     def test_chaining(self):
         f1 = Feature("a", dtype=float, base=0, std=1)
         f2 = Feature("b", dtype=float, base=0, std=1)
