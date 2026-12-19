@@ -15,7 +15,7 @@ from blueprint import Blueprint, Feature, Class, Influence
 
 Three concepts, and one pipeline order that explains most surprising behavior.
 
-- **Feature** — a column. Numeric ones are drawn from `normal(base, std)`.
+- **Feature** — a column with a unique name. `add_feature()` rejects duplicate names with `ValueError`. Numeric columns are drawn from `normal(base, std)`.
 - **Class** — a named segment of *rows*, which can override feature parameters for those rows.
 - **Influence** — a directed edge `source → target` that mutates the target column after generation.
 
