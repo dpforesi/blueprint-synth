@@ -75,6 +75,8 @@ Use `derived` when several causes should stack additively; use `computed` for an
 
 ## Feature dtypes
 
+Unknown extra keyword arguments raise `TypeError` at construction. Use `base` and `std` for numeric features and pass dtype-specific options only to the matching dtype.
+
 | `dtype` | Required / notable kwargs | Notes |
 |---|---|---|
 | `int`, `float` | `base`, `std`, `clip=(lo, hi)` | `normal(base, std)`; `std=0` gives a constant |
