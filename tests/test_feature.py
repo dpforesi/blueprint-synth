@@ -3,6 +3,28 @@ from blueprint import Feature
 
 
 class TestFeatureConstruction:
+    def test_misspelled_numeric_options_are_not_silently_ignored(self):
+        with pytest.raises(TypeError, match="age.*mean.*stdev.*base.*std"):
+            Feature("age", dtype=int, mean=35, stdev=10)
+
+    @pytest.mark.parametrize("dtype, option", [
+        ("int", "style"), ("id", "end"), ("str", "start"),
+        ("datetime", "formula"), ("computed", "template"),
+    ])
+    def test_options_from_other_dtypes_are_rejected(self, dtype, option):
+        with pytest.raises(TypeError, match=option):
+            Feature("x", dtype=dtype, **{option: "unexpected"})
+
+    @pytest.mark.parametrize("dtype, options", [
+        ("id", dict(style="prefixed", prefix="R", padding=4, start=2, step=2)),
+        ("str", dict(template="{code}", pools={"code": Feature("code", dtype="category", values=["abc"])})),
+        ("datetime", dict(start="2020-01-01", end="2020-01-02",
+                          distribution="uniform", tz="UTC", freq="h")),
+        ("computed", dict(formula=lambda df: df["x"] + 1)),
+    ])
+    def test_dtype_specific_options_are_preserved(self, dtype, options):
+        assert Feature("x", dtype=dtype, **options)._kwargs == options
+
     def test_basic_float_feature(self):
         f = Feature("price", dtype=float, base=300_000, std=60_000)
         assert f.name == "price"

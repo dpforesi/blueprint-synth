@@ -1,6 +1,14 @@
 import numpy as np
 
 
+_DTYPE_OPTIONS = {
+    "id": {"style", "start", "step", "prefix", "padding"},
+    "datetime": {"start", "end", "distribution", "tz", "freq"},
+    "str": {"template", "pools"},
+    "computed": {"formula"},
+}
+
+
 class _ClipProxy(tuple):
     """Tuple subclass that makes f.clip both a readable attribute and a chainable method call."""
 
@@ -30,6 +38,15 @@ class Feature:
         seed: int = None,
         **kwargs,
     ):
+        unknown = kwargs.keys() - _DTYPE_OPTIONS.get(dtype, set())
+        if unknown:
+            options = ", ".join(sorted(unknown))
+            message = f"Feature {name!r}: unexpected options for dtype={dtype!r}: {options}"
+            if dtype in (int, "int", float, "float", "positive_float", "percentage"):
+                if unknown & {"mean", "stdev"}:
+                    message += ". Use base for the mean and std for the standard deviation."
+            raise TypeError(message)
+
         self.name = name
         self.dtype = dtype
         self.base = base

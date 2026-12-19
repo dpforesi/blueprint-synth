@@ -63,6 +63,8 @@ That copies the skill to `~/.claude/skills/blueprint-synth/`. Use `--dest` for a
 
 ### Features
 
+`Feature` raises `TypeError` for unknown keyword arguments, including extra options belonging to a different dtype. For example, write `base=35, std=10` for a numeric feature. The misspellings `mean=35, stdev=10` previously produced a constant zero column.
+
 ```python
 Feature("age",       dtype=int,        base=35,   std=10,  clip=(18, 80))
 Feature("active",    dtype=bool,        p=0.7)
